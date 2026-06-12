@@ -17,6 +17,7 @@ import { adapter as opencode } from "./opencode.js";
 import { adapter as openhuman } from "./openhuman.js";
 import { adapter as pi } from "./pi.js";
 import { adapter as qwen } from "./qwen.js";
+import { adapter as qoderClicn } from "./qoder-clicn.js";
 import { adapter as warp } from "./warp.js";
 import { adapter as zed } from "./zed.js";
 
@@ -27,6 +28,7 @@ export const ADAPTERS: readonly ConnectAdapter[] = [
   cursor,
   geminiCli,
   qwen,
+  qoderClicn,
   antigravity,
   kiro,
   warp,
@@ -99,7 +101,9 @@ export async function runAdapter(
 export async function runConnect(args: string[]): Promise<void> {
   const { dryRun, force, all, withHooks, positional } = parseFlags(args);
   const allowWindowsAdapter =
-    positional.length === 1 && positional[0]?.toLowerCase() === "copilot-cli";
+    positional.length === 1 &&
+    (positional[0]?.toLowerCase() === "copilot-cli" ||
+      positional[0]?.toLowerCase() === "qoder-clicn");
   if (platform() === "win32" && !allowWindowsAdapter) {
     p.intro("agentmemory connect");
     p.log.warn(
